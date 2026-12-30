@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cổng Thông Tin Cư Dân - Giải Pháp An Gia</title>
+    <meta name="description" content="Cổng thông tin và hỗ trợ dịch vụ cư dân - Công ty CP Dịch vụ Kỹ thuật Giải Pháp An Gia. An toàn - Hiệu quả - Bền vững.">
+    <meta property="og:title" content="Công ty CP Dịch vụ Kỹ thuật Giải Pháp An Gia">
+    <meta property="og:description" content="Kênh tiếp nhận thông tin và hỗ trợ dịch vụ cư dân - An toàn - Hiệu quả - Bền vững.">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M4 28L32 6l28 22v28a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V28z' fill='%23fdc807'/%3E%3Cpath d='M11 30l21-16 21 16v22H11V30z' fill='%2338ab4c'/%3E%3C/svg%3E">
+    <style>
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+        html, body {
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(155deg, #f2f8f3 0%, #e4f0e6 55%, #f7f4e8 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px 16px;
+            color: #163a24;
+            -webkit-font-smoothing: antialiased;
+        }
+        .container {
+            background: #ffffff;
+            width: 100%;
+            max-width: 440px;
+            border-radius: 20px;
+            box-shadow: 0 14px 36px rgba(22, 58, 36, 0.10), 0 2px 8px rgba(22, 58, 36, 0.04);
+            overflow: hidden;
+            text-align: center;
+            margin: 0 auto;
+        }
+        .top-accent {
+            height: 6px;
+            width: 100%;
+            background: linear-gradient(90deg, #38ab4c 0%, #38ab4c 68%, #fdc807 68%, #fdc807 100%);
+        }
+        .card-body {
+            padding: 28px 24px 24px;
+        }
+        .header {
+            margin-bottom: 24px;
+        }
+        .logo-wrap {
+            text-align: center;
+            margin-bottom: 18px;
+        }
+        .logo {
+            width: 100%;
+            max-width: 248px;
+            height: auto;
+            display: block;
+            margin: 0 auto;
+        }
+        .greeting {
+            margin: 0 0 10px 0;
+            font-size: 14.5px;
+            font-weight: 800;
+            line-height: 1.5;
+            color: #154025;
+            letter-spacing: 0.25px;
+        }
+        .nowrap {
+            white-space: nowrap;
+        }
+        .subtitle {
+            margin: 0;
+            font-size: 13.5px;
+            color: #546e5e;
+            line-height: 1.45;
+        }
+        .actions {
+            display: block;
+            width: 100%;
+        }
+        .btn {
+            display: table;
+            width: 100%;
+            border-radius: 12px;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 600;
+            line-height: 1.38;
+            transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .btn + .btn {
+            margin-top: 13px;
+        }
+        .btn-inner {
+            display: table-cell;
+            vertical-align: middle;
+            text-align: center;
+            padding: 15px 16px;
+        }
+        .btn-icon {
+            width: 20px;
+            height: 20px;
+            vertical-align: middle;
+            margin-right: 8px;
+            display: inline-block;
+            margin-top: -2px;
+        }
+        .btn-label {
+            vertical-align: middle;
+        }
+        a.btn:active {
+            transform: scale(0.98);
+        }
+        .btn-primary {
+            background-color: #0b57d0;
+            color: #ffffff;
+            box-shadow: 0 5px 14px rgba(11, 87, 208, 0.24);
+        }
+        .btn-primary:hover {
+            background-color: #0846ab;
+            box-shadow: 0 6px 16px rgba(11, 87, 208, 0.30);
+        }
+        .btn-success {
+            background-color: #1f7a32;
+            color: #ffffff;
+            box-shadow: 0 5px 14px rgba(31, 122, 50, 0.26);
+        }
+        .btn-success:hover {
+            background-color: #196328;
+            box-shadow: 0 6px 16px rgba(31, 122, 50, 0.32);
+        }
+        .btn-disabled {
+            background-color: #f4f7f5;
+            color: #566b5e;
+            border: 1.5px dashed #c2d1c6;
+            cursor: default;
+            user-select: none;
+        }
+        .btn-disabled-row {
+            display: table;
+            width: 100%;
+            padding: 13px 15px;
+        }
+        .btn-disabled-left {
+            display: table-cell;
+            vertical-align: middle;
+            text-align: left;
+        }
+        .btn-disabled-right {
+            display: table-cell;
+            vertical-align: middle;
+            text-align: right;
+            width: 100px;
+            white-space: nowrap;
+        }
+        .badge-soon {
+            display: inline-block;
+            font-size: 11.5px;
+            font-weight: 700;
+            color: #856400;
+            background-color: #fff4c4;
+            border: 1px solid #f5d86e;
+            padding: 4px 10px;
+            border-radius: 999px;
+            white-space: nowrap;
+        }
+        .footer {
+            margin-top: 24px;
+            padding-top: 16px;
+            border-top: 1px solid #e6eee8;
+        }
+        .motto-bar {
+            width: 46px;
+            height: 3px;
+            background-color: #fdc807;
+            border-radius: 999px;
+            margin: 0 auto 10px;
+        }
+        .motto {
+            margin: 0;
+            font-size: 13px;
+            font-weight: 800;
+            color: #1f7a32;
+            letter-spacing: 0.9px;
+        }
+        @media (max-width: 375px) {
+            .card-body {
+                padding: 24px 16px 20px;
+            }
+            .greeting {
+                font-size: 13px;
+            }
+            .btn {
+                font-size: 14px;
+            }
+            .btn-inner {
+                padding: 13px 12px;
+            }
+            .btn-disabled-row {
+                padding: 12px 12px;
+            }
+            .badge-soon {
+                font-size: 10.5px;
+                padding: 3px 8px;
+            }
+            .motto {
+                font-size: 12px;
+                letter-spacing: 0.5px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<main class="container">
+    <div class="top-accent" aria-hidden="true"></div>
+    <div class="card-body">
+        <header class="header">
+            <div class="logo-wrap">
+                <img class="logo" src="https://drive.google.com/thumbnail?id=1ViMCO9Xjex9AciuS2adswZx_t3FmvJ5i&sz=w1000" alt="Logo Giải Pháp An Gia" width="800" height="250" referrerpolicy="no-referrer">
+            </div>
+            <h1 class="greeting">CÔNG TY CP DỊCH VỤ KỸ THUẬT <span class="nowrap">GIẢI PHÁP AN GIA</span> <span class="nowrap">XIN KÍNH CHÀO</span></h1>
+            <p class="subtitle">Chọn dịch vụ hoặc tiện ích quý cư dân cần hỗ trợ</p>
+        </header>
+
+        <nav class="actions" aria-label="Danh mục dịch vụ và tiện ích">
+            <!-- 1. Trang chủ Công ty -->
+            <a href="https://giaiphapangia.com.vn/" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+                <span class="btn-inner">
+                    <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <line x1="2" y1="12" x2="22" y2="12"></line>
+                        <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                    </svg><span class="btn-label">Trang chủ Công ty</span>
+                </span>
+            </a>
+
+            <!-- 2. Kênh tiếp nhận thông tin và hỗ trợ dịch vụ -->
+            <a href="https://forms.gle/T6zXs85K17KBr6mg7" target="_blank" rel="noopener noreferrer" class="btn btn-success">
+                <span class="btn-inner">
+                    <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                        <line x1="8" y1="9" x2="16" y2="9"></line>
+                        <line x1="8" y1="13" x2="13" y2="13"></line>
+                    </svg><span class="btn-label">Kênh tiếp nhận thông tin và hỗ trợ dịch vụ</span>
+                </span>
+            </a>
+
+            <!-- 3. Đăng ký tiện ích (Sắp ra mắt)
+                 Khi sẵn sàng triển khai, đổi thẻ <div> này thành:
+                 <a href="LINK_DANG_KY_TIEN_ICH" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+                     <span class="btn-inner">...</span>
+                 </a> -->
+            <div class="btn btn-disabled" role="button" aria-disabled="true">
+                <div class="btn-disabled-row">
+                    <span class="btn-disabled-left">
+                        <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="#566b5e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                            <line x1="16" y1="2" x2="16" y2="6"></line>
+                            <line x1="8" y1="2" x2="8" y2="6"></line>
+                            <line x1="3" y1="10" x2="21" y2="10"></line>
+                        </svg><span class="btn-label">Đăng ký tiện ích</span>
+                    </span>
+                    <span class="btn-disabled-right">
+                        <span class="badge-soon">Sắp ra mắt</span>
+                    </span>
+                </div>
+            </div>
+
+            <!-- 4. Đăng ký dịch vụ (Sắp ra mắt)
+                 Khi sẵn sàng triển khai, đổi thẻ <div> này thành:
+                 <a href="LINK_DANG_KY_DICH_VU" target="_blank" rel="noopener noreferrer" class="btn btn-success">
+                     <span class="btn-inner">...</span>
+                 </a> -->
+            <div class="btn btn-disabled" role="button" aria-disabled="true">
+                <div class="btn-disabled-row">
+                    <span class="btn-disabled-left">
+                        <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="#566b5e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path>
+                        </svg><span class="btn-label">Đăng ký dịch vụ</span>
+                    </span>
+                    <span class="btn-disabled-right">
+                        <span class="badge-soon">Sắp ra mắt</span>
+                    </span>
+                </div>
+            </div>
+        </nav>
+
+        <footer class="footer">
+            <div class="motto-bar" aria-hidden="true"></div>
+            <p class="motto">AN TOÀN - HIỆU QUẢ - BỀN VỮNG</p>
+        </footer>
+    </div>
+</main>
+
+</body>
+</html>
